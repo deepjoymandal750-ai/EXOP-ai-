@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deepjoy Mandal — dependable data entry, spreadsheet cleaning, and analytics support.">
+  <title>Deepjoy Mandal — Data, made useful.</title>
+  <style>
+    :root { --ink:#102235; --midnight:#07131f; --paper:#f6f3ec; --cobalt:#3978e8; --lime:#c8ff46; --muted:#667789; --line:rgba(16,34,53,.16); --serif: Georgia, 'Times New Roman', serif; --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font-family:var(--sans); background-color:var(--paper); background-image:linear-gradient(rgba(16,34,53,.035) 1px, transparent 1px),linear-gradient(90deg,rgba(16,34,53,.035) 1px,transparent 1px); background-size:36px 36px; line-height:1.5; }
+    a { color:inherit; }
+    a:focus-visible { outline:3px solid var(--cobalt); outline-offset:4px; }
+    .wrap { width:min(1180px, calc(100% - 48px)); margin:auto; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:.72rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .eyebrow::before { content:''; width:20px; height:2px; background:var(--cobalt); }
+    header { padding:22px 0; position:relative; z-index:2; }
+    nav { display:flex; justify-content:space-between; align-items:center; }
+    .brand { text-decoration:none; font-family:var(--serif); font-size:1.46rem; font-weight:bold; letter-spacing:-.05em; }
+    .brand i { display:inline-block; width:9px; height:9px; margin:0 0 8px 4px; border-radius:50%; background:var(--lime); }
+    .nav-links { display:flex; align-items:center; gap:25px; font-size:.85rem; font-weight:700; }
+    .nav-links a { text-decoration:none; }
+    .nav-links a:not(.nav-cta):hover { color:var(--cobalt); }
+    .nav-cta { background:var(--ink); color:#fff; padding:10px 15px; }
+    .hero { min-height:585px; padding:68px 0 72px; display:grid; grid-template-columns:1.03fr .97fr; gap:42px; align-items:center; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:650px; margin:13px 0 24px; font:700 clamp(3.4rem,7.1vw,6.8rem)/.91 var(--serif); letter-spacing:-.073em; }
+    h1 .blue { color:var(--cobalt); font-style:italic; }
+    .lede { max-width:520px; margin-bottom:28px; color:#425369; font-size:1.1rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 18px; text-decoration:none; font-weight:800; font-size:.9rem; transition:transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform:translateY(-3px); box-shadow:5px 6px 0 var(--ink); }
+    .primary { background:var(--cobalt); color:#fff; }
+    .secondary { border:1px solid var(--ink); }
+    .availability { margin:20px 0 0; display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.83rem; }
+    .availability b { width:9px; height:9px; border-radius:50%; background:#6ca60b; box-shadow:0 0 0 4px rgba(108,166,11,.14); }
+    .dashboard { position:relative; min-height:432px; padding:19px; overflow:hidden; background:var(--midnight); color:#fff; box-shadow:18px 19px 0 var(--lime); transform:rotate(1.5deg); }
+    .dashboard::after { content:''; position:absolute; inset:0; opacity:.18; pointer-events:none; background-image:linear-gradient(#a7c7ec 1px,transparent 1px),linear-gradient(90deg,#a7c7ec 1px,transparent 1px); background-size:34px 34px; }
+    .dash-top,.dash-body { position:relative; z-index:1; }
+    .dash-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.25); font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .live { color:var(--lime); }
+    .live::before { content:'●'; margin-right:6px; font-size:.6rem; }
+    .dash-body { display:grid; grid-template-columns:1.05fr .95fr; gap:14px; padding-top:16px; }
+    .metric { grid-column:span 2; padding:10px 0 18px; border-bottom:1px solid rgba(255,255,255,.2); }
+    .metric small { display:block; color:#a9b5c1; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .metric strong { display:block; margin-top:2px; color:var(--lime); font:700 clamp(3rem,5vw,4.6rem)/1 var(--serif); letter-spacing:-.075em; }
+    .metric span { color:#b9e785; font-size:.76rem; font-weight:bold; }
+    .chart { min-height:190px; padding:15px 11px 8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); }
+    .chart-title { font-size:.72rem; font-weight:bold; }
+    .bars { height:130px; display:flex; gap:9px; align-items:end; padding:15px 5px 0; border-bottom:1px solid rgba(255,255,255,.5); }
+    .bars i { display:block; flex:1; background:var(--cobalt); transition:height .4s ease; }
+    .bars i:nth-child(1){height:31%}.bars i:nth-child(2){height:48%}.bars i:nth-child(3){height:39%}.bars i:nth-child(4){height:70%;background:var(--lime)}.bars i:nth-child(5){height:57%}.bars i:nth-child(6){height:90%;background:#8eaefa}
+    .sheet { padding:14px; background:#edf5ff; color:var(--ink); border-top:5px solid var(--lime); }
+    .sheet h3 { margin-bottom:10px; font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; }
+    .row { display:grid; grid-template-columns:1.6fr .6fr .6fr; gap:5px; margin-bottom:5px; }
+    .row span { min-height:14px; background:#c3d0df; }
+    .row span:nth-child(2) { background:#85aef5; }.row span:nth-child(3) { background:#d5f59b; }
+    .dash-note { position:absolute; right:-7px; bottom:23px; z-index:2; max-width:170px; padding:12px; background:var(--lime); color:var(--ink); font:700 .86rem/1.15 var(--serif); transform:rotate(-4deg); box-shadow:4px 5px 0 rgba(0,0,0,.35); }
+    .strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(246,243,236,.82); }
+    .strip .wrap { display:grid; grid-template-columns:repeat(3,1fr); }
+    .proof { padding:23px 26px; border-right:1px solid var(--line); font-size:.9rem; font-weight:800; text-align:center; letter-spacing:.05em; text-transform:uppercase; }.proof:last-child { border:0; }.proof b { color:var(--cobalt); }
+    section { padding:105px 0; }
+    .section-head { display:grid; grid-template-columns:.75fr 1.25fr; gap:35px; margin-bottom:44px; }
+    h2 { margin:11px 0 0; font:700 clamp(2.6rem,4.6vw,4.7rem)/.94 var(--serif); letter-spacing:-.065em; }.section-head p { max-width:500px; margin:auto 0 5px; color:#506176; font-size:1.05rem; }
+    .services { display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); }
+    .service { min-height:295px; padding:26px 25px 24px; border-right:1px solid var(--line); position:relative; }.service:first-child { background:var(--ink); color:#fff; }.service:last-child { border-right:0; }.service .no { color:var(--cobalt); font:700 1.05rem var(--serif); }.service:first-child .no { color:var(--lime); }.service h3 { margin:41px 0 11px; font:700 1.67rem var(--serif); letter-spacing:-.04em; }.service p { color:#5d6b7a; font-size:.91rem; }.service:first-child p { color:#c9d6e0; }.service a { position:absolute; bottom:25px; font-size:.8rem; font-weight:800; text-decoration:none; }.service a:hover { color:var(--cobalt); }
+    .process { background:var(--midnight); color:white; position:relative; overflow:hidden; }.process::before { content:'01 / 02 / 03'; position:absolute; top:-23px; left:2%; color:rgba(255,255,255,.04); white-space:nowrap; font:700 12vw/1 var(--serif); letter-spacing:-.1em; }
+    .process .section-head { position:relative; }.process .section-head p { color:#c7d1da; }.process .eyebrow { color:#a8b6c5; }.process-list { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid rgba(255,255,255,.3); }.step { padding:28px 34px 12px 0; border-right:1px solid rgba(255,255,255,.3); margin-right:25px; }.step:last-child { border-right:0; }.step .number { color:var(--lime); font:700 1.2rem var(--serif); }.step h3 { margin:35px 0 10px; font:700 1.75rem var(--serif); }.step p { color:#bdcbd5; max-width:260px; }
+    .skills { display:grid; grid-template-columns:1fr 1.02fr; background:#dce8fb; border:1px solid #aac3e6; }.skills-copy { padding:50px; }.skills-copy h2 { margin-bottom:18px; }.skills-copy p { max-width:430px; color:#4d6178; }.certificate { display:flex; flex-direction:column; justify-content:space-between; padding:31px; background:var(--cobalt); color:#fff; min-height:340px; }.cert-mark { display:grid; width:50px; height:50px; place-items:center; border:1px solid rgba(255,255,255,.8); font:bold 1.4rem var(--serif); }.certificate small { font-weight:800; letter-spacing:.12em; text-transform:uppercase; }.certificate h3 { max-width:360px; margin:12px 0; font:700 clamp(2rem,3vw,3rem)/.94 var(--serif); letter-spacing:-.05em; }.certificate p { margin:0; color:#e6efff; font-size:.88rem; }.skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }.skill-tags span { padding:7px 10px; border:1px solid #91add1; font-size:.78rem; font-weight:800; }
+    .contact { padding:105px 0 38px; background:var(--lime); }.contact h2 { max-width:800px; font-size:clamp(3.25rem,7vw,7rem); }.contact h2 em { color:var(--cobalt); }.contact-row { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-top:42px; padding-top:22px; border-top:1px solid rgba(16,34,53,.45); }.email { font:700 clamp(1.1rem,2vw,1.55rem) var(--serif); }.email:hover { color:var(--cobalt); }.contact .button { background:var(--ink); color:#fff; }.contact .button:hover { box-shadow:5px 6px 0 #fff; } footer { display:flex; justify-content:space-between; padding-top:62px; color:#32485d; font-size:.78rem; }
+    @media (max-width:760px){ .wrap{width:min(100% - 32px,1180px)}.nav-links a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:38px 0 58px;gap:46px;min-height:auto}.dashboard{min-height:365px;box-shadow:11px 12px 0 var(--lime)}.dash-body{grid-template-columns:1fr 1fr}.strip .wrap{grid-template-columns:1fr}.proof{border-right:0;border-bottom:1px solid var(--line)}.section-head{grid-template-columns:1fr;gap:18px}.section-head p{margin:0}.services,.process-list,.skills{grid-template-columns:1fr}.service{min-height:245px;border-right:0;border-bottom:1px solid var(--line)}.step{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);margin:0;padding:26px 0}.skills-copy{padding:35px 25px}.certificate{min-height:290px}.contact{padding-top:70px}.contact-row,footer{align-items:flex-start;flex-direction:column;gap:22px}footer{padding-top:44px} }
+    @media (max-width:390px){ h1{font-size:3.05rem}.dashboard{margin-right:11px}.dash-note{right:0}.chart{padding:10px}.bars{gap:5px}.nav-links{gap:9px}.nav-cta{padding:9px 11px} }
+  </style>
+</head>
+<body>
+  <header class="wrap"><nav aria-label="Primary navigation"><a class="brand" href="#top">Deepjoy<i></i></a><div class="nav-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#contact" class="nav-cta">Let’s work together ↗</a></div></nav></header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title"><div><div class="eyebrow">Data support, made dependable</div><h1 id="hero-title">From messy rows to <span class="blue">clear moves.</span></h1><p class="lede">I’m Deepjoy Mandal — a detail-driven data specialist helping businesses, researchers, and founders transform everyday information into accurate, useful work.</p><div class="actions"><a class="button primary" href="mailto:Deepjoymandal750@gmail.com">Email Deepjoy ↗</a><a class="button secondary" href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer">Find me on Fiverr ↗</a></div><p class="availability"><b></b> Currently available for new projects</p></div>
+      <div class="dashboard" aria-label="A stylized data dashboard"><div class="dash-top"><span>Project overview</span><span class="live">Clean data</span></div><div class="dash-body"><div class="metric"><small>Accuracy check</small><strong>99.8%</strong><span>↑ organised, verified &amp; ready</span></div><div class="chart"><div class="chart-title">Data clarity index</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sheet"><h3>Sheet view</h3><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span></span><span></span></div></div></div><div class="dash-note">Less manual mess. More momentum.</div></div>
+    </section>
+    <div class="strip"><div class="wrap"><div class="proof"><b>01.</b> Accurate</div><div class="proof"><b>02.</b> Organised</div><div class="proof"><b>03.</b> Insight-led</div></div></div>
+    <section id="services" class="wrap" aria-labelledby="services-title"><div class="section-head"><div><div class="eyebrow">How I can help</div><h2 id="services-title">Useful data has a good beginning.</h2></div><p>I take on the careful work that lets you focus on what the numbers are telling you — from clean records to concise, decision-ready analysis.</p></div><div class="services"><article class="service"><span class="no">01</span><h3>Data Entry &amp; Admin</h3><p>Reliable collection, input, formatting, web research, and document organisation — handled with care from the first cell onward.</p><a href="mailto:Deepjoymandal750@gmail.com?subject=Data%20Entry%20Project">Discuss a project →</a></article><article class="service"><span class="no">02</span><h3>Data Cleaning</h3><p>Remove duplicates, correct inconsistencies, standardise formats, and turn unruly spreadsheets into a dependable source of truth.</p><a href="mailto:Deepjoymandal750@gmail.com?subject=Data%20Cleaning%20Project">Discuss a project →</a></article><article class="service"><span class="no">03</span><h3>Data Analytics</h3><p>Practical summaries, visual reports, and clear dashboards that help reveal the trends worth acting on.</p><a href="mailto:Deepjoymandal750@gmail.com?subject=Data%20Analytics%20Project">Discuss a project →</a></article></div></section>
+    <section class="process" id="process" aria-labelledby="process-title"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A simple workflow</div><h2 id="process-title">Clear from handoff to outcome.</h2></div><p>No guesswork and no unnecessary complexity. We align on what “done” means before I begin.</p></div><div class="process-list"><article class="step"><span class="number">01 / Send</span><h3>Share your data</h3><p>Tell me the outcome you need and securely send the spreadsheet, source files, or task brief.</p></article><article class="step"><span class="number">02 / Structure</span><h3>I make sense of it</h3><p>I clean, organise, validate, and shape the work into a reliable format.</p></article><article class="step"><span class="number">03 / Use</span><h3>Receive useful output</h3><p>You get clear, usable files and a result that makes the next decision easier.</p></article></div></div></section>
+    <section class="wrap" aria-labelledby="skills-title"><div class="skills"><div class="skills-copy"><div class="eyebrow">Tools &amp; training</div><h2 id="skills-title">Fluent in the tools behind better records.</h2><p>Built for the practical work of accurate information: maintaining it, making it intelligible, and presenting it with confidence.</p><div class="skill-tags"><span>Microsoft Excel</span><span>Google Sheets</span><span>Power BI</span><span>Canva</span></div></div><aside class="certificate" aria-label="Certification"><div class="cert-mark">HP</div><div><small>Certified learning</small><h3>HP LIFE Foundation</h3><p>Foundation certification supporting practical business and digital skills.</p></div><small>Data work / 2026</small></aside></div></section>
+  </main>
+  <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="eyebrow">Have a spreadsheet that needs help?</div><h2 id="contact-title">Let’s make your data <em>work harder.</em></h2><div class="contact-row"><a class="email" href="mailto:Deepjoymandal750@gmail.com">Deepjoymandal750@gmail.com ↗</a><a class="button" href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer">Hire via Fiverr ↗</a></div><footer><span>© 2026 Deepjoy Mandal</span><span>Data entry · Cleaning · Analytics</span></footer></div></section>
+</body>
+</html>
+
